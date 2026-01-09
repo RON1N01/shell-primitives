@@ -1,1 +1,1 @@
-This repository contains small, foundational scripts designed to reinforce core shell and systems concepts through simple, focused implementations.
+This repository contains small, foundational shell scripts designed to reinforce core system concepts through simple, focused implementations. Scripts prioritize clarity, portability, and safe use in professional environments. Some scripts are AI-assisted and human-reviewed.
