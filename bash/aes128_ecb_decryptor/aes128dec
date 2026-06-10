@@ -1,0 +1,43 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+usage() {
+	cat <<'EOF'
+Usage:
+  aes-128-ecb_with_secret_key_decryptor.sh [-h|--help] <encrypted_file_name> <secret_key_file>
+
+Author:
+  ron1n01
+
+Description:
+  Decrypt data encrypted using AES-128 in Electronic Codebook (ECB) mode.
+
+Example:
+  aes-128-ecb_with_secret_key_decryptor.sh encrypted_data02 secret_key
+ 
+EOF
+}
+
+if [[ "${1:-}" == "-h" || "${1:-}" == "--help" ]]; then
+	usage
+	exit 0
+fi
+
+if [[ $# -ne 2 ]]; then
+	echo "Usage: $0 <encrypted_data_file> <secret_key_file>"
+	exit 1
+fi
+
+encrypted_data_file="$1"
+secret_key_file="${2:-}"
+
+encrypted_data=$(cat "$encrypted_data_file")
+secret_key=$(tr -d '\n' < "$secret_key_file")
+
+if [[ $(echo -n "$secret_key" | wc -c) -ne 16 ]]; then
+	echo "Error: key must be exactly 16 bytes for AES-128"
+	exit 1
+fi
+
+echo "$encrypted_data" | openssl enc -aes-128-ecb -d -base64 -K "$(echo -n "$secret_key" | xxd -p)"
+echo
