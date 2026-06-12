@@ -1,0 +1,19 @@
+#!/usr/bin/env bash
+
+usage() {
+	  cat <<'EOF'
+Usage:
+  npmap [-h|--help]
+
+Author:
+  ron1n01
+
+Description:
+  Nmap wrapper. Writes open ports to open_ports.txt in the current directory.
+EOF
+}
+
+nmap "$@" | tee /dev/tty | awk -F/ '/open/{print $1}' | paste -sd, > "$PWD/open_ports.txt"
+echo "[+] Open ports saved to $PWD/open_ports.txt"
+
+
